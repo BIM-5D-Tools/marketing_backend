@@ -1,9 +1,7 @@
-# apps/contacts/views.py
 from rest_framework import viewsets, mixins
-from .models import ContactRequest
-from .serializers import ContactRequestSerializer
+from .models import Contact
+from .serializers import ContactSerializer
 
-
-class ContactRequestViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
-    queryset = ContactRequest.objects.all()
-    serializer_class = ContactRequestSerializer
+class ContactViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, viewsets.GenericViewSet):
+    queryset = Contact.objects.all().order_by("-created_at")
+    serializer_class = ContactSerializer

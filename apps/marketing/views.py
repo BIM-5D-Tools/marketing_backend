@@ -1,22 +1,26 @@
 from rest_framework import viewsets
-from .models import HeroBanner, CompanyMetric, PmisIntro
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from .models import SiteConfig, HeroSlide, AchievementStat, PmisFeatureModule
 from .serializers import (
-    HeroBannerSerializer,
-    CompanyMetricSerializer,
-    PmisIntroSerializer,
+    SiteConfigSerializer, HeroSlideSerializer, AchievementStatSerializer, PmisFeatureModuleSerializer
 )
 
+class SiteConfigView(APIView):
+    def get(self, request):
+        config = SiteConfig.objects.first()
+        if not config:
+            return Response({})
+        return Response(SiteConfigSerializer(config).data)
 
-class HeroBannerViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = HeroBanner.objects.filter(is_active=True)
-    serializer_class = HeroBannerSerializer
+class HeroSlideViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = HeroSlide.objects.filter(is_active=True).order_by("-created_at")
+    serializer_class = HeroSlideSerializer
 
+class AchievementStatViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = AchievementStat.objects.all().order_by("order")
+    serializer_class = AchievementStatSerializer
 
-class CompanyMetricViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = CompanyMetric.objects.all()
-    serializer_class = CompanyMetricSerializer
-
-
-class PmisIntroViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = PmisIntro.objects.all()
-    serializer_class = PmisIntroSerializer
+class PmisFeatureModuleViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = PmisFeatureModule.objects.all().order_by("-created_at")
+    serializer_class = PmisFeatureModuleSerializer

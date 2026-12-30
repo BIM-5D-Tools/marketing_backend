@@ -1,8 +1,8 @@
 from rest_framework import serializers
-from .models import ContactRequest
+from .models import Contact
 
-
-class ContactRequestSerializer(serializers.ModelSerializer):
+class ContactSerializer(serializers.ModelSerializer):
     class Meta:
-        model = ContactRequest
-        fields = "__all__"
+        model = Contact
+        fields = ["id", "name", "email", "phone", "company", "service_interest", "message", "created_at"]
+        read_only_fields = ["id", "created_at"]

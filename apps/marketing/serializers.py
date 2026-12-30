@@ -1,28 +1,24 @@
 from rest_framework import serializers
-from .models import HeroBanner, CompanyMetric, PmisIntro
+from .models import SiteConfig, HeroSlide, AchievementStat, PmisFeatureModule
 
-
-class HeroBannerSerializer(serializers.ModelSerializer):
+class SiteConfigSerializer(serializers.ModelSerializer):
     class Meta:
-        model = HeroBanner
+        model = SiteConfig
         fields = "__all__"
 
-    def to_representation(self, instance):
-        ret = super().to_representation(instance)
-        if instance.image:
-            image_str = str(instance.image)
-            if image_str.startswith("http://") or image_str.startswith("https://"):
-                ret["image"] = image_str
-        return ret
-
-
-class CompanyMetricSerializer(serializers.ModelSerializer):
+class HeroSlideSerializer(serializers.ModelSerializer):
     class Meta:
-        model = CompanyMetric
+        model = HeroSlide
         fields = "__all__"
 
-
-class PmisIntroSerializer(serializers.ModelSerializer):
+class AchievementStatSerializer(serializers.ModelSerializer):
     class Meta:
-        model = PmisIntro
+        model = AchievementStat
+        fields = "__all__"
+
+class PmisFeatureModuleSerializer(serializers.ModelSerializer):
+    group_display = serializers.CharField(source="get_group_display", read_only=True)
+
+    class Meta:
+        model = PmisFeatureModule
         fields = "__all__"

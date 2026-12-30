@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'cloudinary_storage',
     "django.contrib.staticfiles",
     'cloudinary',
+    "ckeditor",
+    "ckeditor_uploader",
     # Third-party Apps
     "rest_framework",
     "corsheaders",
@@ -79,7 +81,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -94,6 +96,21 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+CKEDITOR_UPLOAD_PATH = "uploads/ckeditor/"
+CKEDITOR_IMAGE_BACKEND = "pillow"
+
+# Tùy chọn phân quyền xem ảnh đã upload
+CKEDITOR_RESTRICT_BY_USER = False
+
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'full',
+        'height': 450,
+        'width': '100%',
+        'allowedContent': True,
+        'extraAllowedContent': 'iframe[*]',
+    },
+}
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases

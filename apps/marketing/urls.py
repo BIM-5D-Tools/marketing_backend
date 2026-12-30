@@ -1,13 +1,19 @@
-# backend/apps/company/urls.py
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from .views import HeroBannerViewSet, CompanyMetricViewSet, PmisIntroViewSet
+from .views import (
+    AchievementStatViewSet,
+    HeroSlideViewSet,
+    PmisFeatureModuleViewSet,
+    SiteConfigView,
+)
 
 router = DefaultRouter()
-router.register(r"hero-banners", HeroBannerViewSet, basename="hero-banner")
-router.register(r"company-metrics", CompanyMetricViewSet, basename="company-metric")
-router.register(r"pmis-features", PmisIntroViewSet, basename="pmis-features")
+router.register(r"hero-banners", HeroSlideViewSet, basename="hero-banners")
+router.register(r"stats", AchievementStatViewSet, basename="stats")
+router.register(r"pmis-features", PmisFeatureModuleViewSet, basename="pmis-features")
 
 urlpatterns = [
+    # Đổi '/settings/' thành 'settings/' (bỏ dấu / ở đầu)
+    path("settings/", SiteConfigView.as_view(), name="site-settings"),
     path("", include(router.urls)),
 ]
