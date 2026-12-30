@@ -7,10 +7,12 @@ class BimServiceGalleryInline(admin.TabularInline):
     model = BimServiceGallery
     extra = 3
     fields = ("stage_tag", "image", "created_at")
+    readonly_fields = ("created_at",)  # <-- Thêm dòng này
 
 @admin.register(BimServiceDetail)
 class BimServiceDetailAdmin(admin.ModelAdmin):
     list_display = ("category", "title", "created_at", "is_active")
+    readonly_fields = ("created_at",)  # <-- Thêm dòng này
     inlines = [BimServiceGalleryInline]
 
     fieldsets = (
